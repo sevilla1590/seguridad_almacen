@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Luciano Sebastian Gonzalo Villaizan Limaylla",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 28.8, "left": 62.44, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": -83.7, "left": -21.8, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 19.5, "left": 215.4, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -90, "left": 263, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -15.25,
+      "left": 192,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 265.6,
+      "left": 120.8,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "gas1:VCC", "esp:5V", "red", [ "h9.6", "v66.3", "h-115.2", "v201.6" ] ],
+    [ "gas1:GND", "esp:GND.2", "black", [ "h57.6", "v104.8" ] ],
+    [ "esp:34", "gas1:AOUT", "green", [ "h-19.05", "v-115.2", "h134.4", "v-48" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v9.6", "h-28.8", "v-124.8", "h-144", "v38.4" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "v9.6", "h19.2", "v-144", "h-105.6" ] ],
+    [ "dht1:SDA", "esp:15", "orange", [ "v19.2", "h0.1", "v48" ] ],
+    [ "led1:C", "r1:2", "gold", [ "v38.4", "h-9.2" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-67.2", "v-76.7" ] ],
+    [ "lcd1:GND", "esp:CMD", "black", [ "h-76.8", "v-9.6" ] ],
+    [ "lcd1:SDA", "esp:21", "blue", [ "h-9.6", "v-76.6", "h57.6", "v-134.4" ] ],
+    [ "lcd1:SCL", "esp:22", "purple", [ "h-19.2", "v-76.5", "h76.8", "v-172.8" ] ],
+    [ "r1:1", "esp:GND.2", "black", [ "h-38.4", "v67.2" ] ],
+    [ "led1:A", "esp:26", "violet", [ "v57.6", "h-249.6", "v134.4" ] ]
+  ],
+  "dependencies": {}
+}
